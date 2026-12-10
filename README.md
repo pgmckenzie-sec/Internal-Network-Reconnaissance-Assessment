@@ -5,23 +5,25 @@ This project documents an internal reconnaissance assessment performed within my
 
 The objective was to identify active services, enumerate network resources, and document findings in a professional format similar to what a junior penetration tester or security consultant would produce.
 
-Lab Environment
+Lab Environment:
 System	IP Address	Role
 Kali Linux	192.168.56.40	Assessment Workstation
 Metasploitable 2	192.168.56.60	Target System
 Network:
 
 192.168.56.0/24
-Tools Used
+
+Tools Used:
 Kali Linux
 Nmap
 Linux Terminal
 VMware Workstation
-Assessment Scope
-The assessment was limited to the following host:
 
+Assessment Scope:
+The assessment was limited to the following host:
 192.168.56.60
-Activities Performed
+
+Activities Performed:
 Host Discovery
 Confirmed the target system was reachable on the network.
 
@@ -71,8 +73,8 @@ Port scan results
 <img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/10a35688-1ecc-4d7d-aff0-ee8f53f03c6a" />
 
 
-Lessons Learned
+Lessons Learned:
 This project improved my understanding of how reconnaissance supports penetration testing. I gained practical experience using Nmap, identifying exposed services, analyzing target information, and documenting findings in a structured security report.
 
-Disclaimer
+Disclaimer:
 This assessment was conducted exclusively in a personally owned and isolated lab environment for educational purposes.
