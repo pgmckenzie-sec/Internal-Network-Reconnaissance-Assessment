@@ -1,6 +1,6 @@
 # Internal-Network-Reconnaissance-Assessment
 Internal Network Reconnaissance Assessment
-Project Overview
+Project Overview:
 This project documents an internal reconnaissance assessment performed within my VMware cybersecurity lab using Kali Linux against a Metasploitable 2 target system.
 
 The objective was to identify active services, enumerate network resources, and document findings in a professional format similar to what a junior penetration tester or security consultant would produce.
