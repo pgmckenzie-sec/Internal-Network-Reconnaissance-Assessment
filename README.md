@@ -68,7 +68,7 @@ Host discovery scan
 
 
 Port scan results
-<img width="1398" height="392" alt="Host Discovery" src="https://github.com/user-attachments/assets/94d7ef7c-deac-485b-afb9-69b81e5f2ae7" />
+<img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/10a35688-1ecc-4d7d-aff0-ee8f53f03c6a" />
 
 
 Lessons Learned
