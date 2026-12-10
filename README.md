@@ -1,80 +1,215 @@
-# Internal-Network-Reconnaissance-Assessment
-Internal Network Reconnaissance Assessment
-Project Overview:
-This project documents an internal reconnaissance assessment performed within my VMware cybersecurity lab using Kali Linux against a Metasploitable 2 target system.
+# Internal Network Reconnaissance Assessment
 
-The objective was to identify active services, enumerate network resources, and document findings in a professional format similar to what a junior penetration tester or security consultant would produce.
+## Project Overview
 
-Lab Environment:
-System	IP Address	Role
-Kali Linux	192.168.56.40	Assessment Workstation
-Metasploitable 2	192.168.56.60	Target System
+This project documents an internal network reconnaissance assessment performed against a Metasploitable 2 target in a controlled VMware cybersecurity lab.
+
+The objective was to discover active hosts, identify exposed services, perform service enumeration, and document findings using industry-standard reconnaissance techniques.
+
+## Lab Environment
+
+| System | IP Address | Role |
+|----------|----------|----------|
+| Kali Linux | 192.168.56.40 | Assessment Workstation |
+| Metasploitable 2 | 192.168.56.60 | Target System |
+
 Network:
 
 192.168.56.0/24
 
-Tools Used:
-Kali Linux
-Nmap
-Linux Terminal
-VMware Workstation
+## Tools Used
 
-Assessment Scope:
-The assessment was limited to the following host:
+- Kali Linux
+- Nmap
+- Linux Terminal
+- VMware Workstation
+
+## Assessment Scope
+
+Target:
+
 192.168.56.60
 
-Activities Performed:
-Host Discovery
-Confirmed the target system was reachable on the network.
+---
 
-Port Scanning
-Performed TCP port scans to identify exposed services.
+## Phase 1: Host Discovery
 
-Service Enumeration
-Enumerated service versions and gathered information about:
+### Objective
 
-FTP
-SSH
-HTTP
-SMB
-Database services
-SMB Investigation
-Collected SMB-related information and reviewed available network resources.
+Verify that the target system is online and responding on the network.
 
-FTP Investigation
-Investigated FTP configuration and anonymous access settings.
+### Command
 
-Operating System Detection
-Performed operating system fingerprinting to identify the target platform.
+```bash
+nmap -sn 192.168.56.60
+```
 
-Key Findings
-Multiple network services were exposed.
-Several legacy services were identified.
-SMB and FTP services were accessible.
-The system presented a broad attack surface for further analysis.
-Additional vulnerability validation would be required before confirming security risks.
-Skills Demonstrated
-Network Reconnaissance
-Host Discovery
-Port Scanning
-Service Enumeration
-SMB Enumeration
-FTP Enumeration
-Linux Command Line
-Documentation
-Security Reporting
+### Results
 
+- Host identified successfully.
+- Target was reachable.
+- Response latency approximately 0.001 seconds.
+- VMware virtual MAC address detected.
 
-Host discovery scan
-<img width="1398" height="392" alt="Host Discovery" src="https://github.com/user-attachments/assets/52e83181-59e9-4fcc-9aa9-9a76a4fc84bc" />
+### Finding
 
+The target system was active and available for further assessment.
 
-Port scan results
-<img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/10a35688-1ecc-4d7d-aff0-ee8f53f03c6a" />
+---
 
+## Phase 2: TCP Port Scan
 
-Lessons Learned:
-This project improved my understanding of how reconnaissance supports penetration testing. I gained practical experience using Nmap, identifying exposed services, analyzing target information, and documenting findings in a structured security report.
+### Objective
 
-Disclaimer:
-This assessment was conducted exclusively in a personally owned and isolated lab environment for educational purposes.
+Identify open network services.
+
+### Command
+
+```bash
+nmap -sS 192.168.56.60
+```
+
+### Results
+
+Open ports identified:
+
+| Port | Service |
+|--------|--------|
+| 21 | FTP |
+| 22 | SSH |
+| 23 | Telnet |
+| 25 | SMTP |
+| 53 | DNS |
+| 80 | HTTP |
+| 111 | RPC |
+| 139 | NetBIOS |
+| 445 | SMB |
+| 512 | Exec |
+| 513 | Login |
+| 514 | Shell |
+| 1099 | Java RMI |
+| 1524 | Bindshell |
+| 2049 | NFS |
+| 2121 | FTP |
+| 3306 | MySQL |
+| 5432 | PostgreSQL |
+| 5900 | VNC |
+| 6000 | X11 |
+| 6667 | IRC |
+| 8009 | AJP13 |
+| 8180 | HTTP |
+
+### Finding
+
+A large number of services were exposed on the target system, increasing the overall attack surface.
+
+---
+
+## Phase 3: Service Enumeration
+
+### Objective
+
+Determine service versions and gather additional information.
+
+### Command
+
+```bash
+nmap -sV 192.168.56.60
+```
+
+### Results
+
+#### FTP
+
+- vsftpd 2.3.4
+- ProFTPD 1.3.1
+
+#### SSH
+
+- OpenSSH 4.7p1
+
+#### HTTP
+
+- Apache 2.2.8
+- Apache Tomcat
+
+#### SMB
+
+- Samba SMBd
+- Workgroup: WORKGROUP
+
+#### Database Services
+
+- MySQL 5.0.51a
+- PostgreSQL 8.3
+
+#### Additional Services
+
+- Telnet
+- SMTP
+- DNS
+- VNC
+- IRC
+- NFS
+- Java RMI
+
+### Finding
+
+Service enumeration revealed multiple legacy services and several outdated software versions commonly used for penetration testing exercises within Metasploitable environments.
+
+---
+
+## Security Observations
+
+The following observations were made during reconnaissance:
+
+- Multiple remote administration services were exposed.
+- SMB shares appear available.
+- Telnet service was accessible.
+- Multiple database services were exposed.
+- Web services were running on multiple ports.
+- The system exhibited a large attack surface.
+
+These observations indicate that additional assessment and validation would be required to determine the actual security impact of each exposed service.
+
+---
+
+## Skills Demonstrated
+
+- Network Reconnaissance
+- Host Discovery
+- Port Scanning
+- Service Enumeration
+- Risk Identification
+- Linux Command Line
+- Documentation
+- Security Reporting
+- Nmap Usage
+
+---
+
+## Screenshots
+
+### Host Discovery
+
+Insert screenshot: Host Discovery.png
+
+### Port Scan
+
+Insert screenshot: Port Scan.png
+
+### Service Enumeration
+
+Insert screenshot: Service.png
+
+---
+
+## Lessons Learned
+
+This assessment demonstrated how reconnaissance provides critical information during the early stages of a penetration test. By identifying active hosts, exposed services, and application versions, an attacker or security consultant can better understand a target's attack surface and prioritize future testing activities.
+
+---
+
+## Disclaimer
+
+All testing was performed in a personally owned and isolated VMware lab environment for educational purposes. No unauthorized systems were scanned or assessed.
