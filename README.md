@@ -203,6 +203,60 @@ Insert screenshot: Port Scan.png
 Insert screenshot: Service.png
 
 ---
+---
+
+## Phase 4: SMB Enumeration
+
+### Objective
+
+Enumerate SMB shares and gather information about the target operating system.
+
+### Commands Used
+
+```bash
+nmap --script smb-enum-shares 192.168.56.60
+```
+
+```bash
+nmap --script smb-os-discovery 192.168.56.60
+```
+
+### SMB Shares Discovered
+
+| Share | Type | Notes |
+|---------|---------|---------|
+| ADMIN$ | IPC | Administrative service share |
+| IPC$ | IPC | Inter-process communication share |
+| opt | Disk Share | File share discovered |
+| print$ | Disk Share | Printer driver share |
+| tmp | Disk Share | Shared temporary directory |
+
+### Access Information
+
+The IPC$ share reported READ/WRITE anonymous access during enumeration.
+
+### Operating System Information
+
+| Item | Result |
+|---------|---------|
+| Operating System | Unix |
+| Samba Version | Samba 3.0.20-Debian |
+| Hostname | metasploitable |
+| Domain | localdomain |
+| FQDN | metasploitable.localdomain |
+
+### Security Observation
+
+SMB enumeration provided detailed information about the target system, including hostname, domain information, shared resources, and the Samba software version. Information disclosure through SMB can assist attackers during later phases of an assessment by revealing potentially valuable target details.
+
+### Evidence
+
+Insert screenshots:
+
+- smb-enum-shares.png
+- smb-os-discovery.png
+
+---
 
 ## Lessons Learned
 
