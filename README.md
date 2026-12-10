@@ -191,18 +191,20 @@ These observations indicate that additional assessment and validation would be r
 ## Screenshots
 
 ### Host Discovery
+<img width="1398" height="392" alt="Host Discovery" src="https://github.com/user-attachments/assets/6956bd15-0009-469b-b580-c2c751656271" />
 
-Insert screenshot: Host Discovery.png
+
 
 ### Port Scan
 
-Insert screenshot: Port Scan.png
+<img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/f1db2a08-2e97-4720-b073-5899dc11051f" />
+
 
 ### Service Enumeration
 
-Insert screenshot: Service.png
+<img width="2748" height="1330" alt="Service" src="https://github.com/user-attachments/assets/031469bb-78b1-43e8-9467-31db2225bc34" />
 
----
+
 ---
 
 ## Phase 4: SMB Enumeration
@@ -254,7 +256,11 @@ SMB enumeration provided detailed information about the target system, including
 Insert screenshots:
 
 - smb-enum-shares.png
+- <img width="1758" height="1186" alt="Screenshot 2026-12-10 183701" src="https://github.com/user-attachments/assets/9fa83140-b48a-4adb-bd3b-f253e4198644" />
+
 - smb-os-discovery.png
+- <img width="1540" height="526" alt="image" src="https://github.com/user-attachments/assets/826c1c2a-b115-4bb4-b772-7ed03dc9ac2b" />
+
 
 ---
 
