@@ -1,10 +1,14 @@
 # Internal Network Reconnaissance Assessment
 
-## Project Overview
+## Overview
 
-This project documents an internal network reconnaissance assessment performed against a Metasploitable 2 target in a controlled VMware cybersecurity lab.
+This project documents an internal network reconnaissance assessment conducted within my VMware cybersecurity lab using Kali Linux against a Metasploitable 2 target system.
 
-The objective was to discover active hosts, identify exposed services, perform service enumeration, and document findings using industry-standard reconnaissance techniques.
+The objective was to identify active hosts, discover exposed services, perform service enumeration, investigate SMB and FTP configurations, and document findings using industry-standard reconnaissance techniques.
+
+This project demonstrates practical experience with network enumeration, service discovery, Linux command-line usage, vulnerability assessment preparation, and professional security documentation.
+
+---
 
 ## Lab Environment
 
@@ -13,9 +17,13 @@ The objective was to discover active hosts, identify exposed services, perform s
 | Kali Linux | 192.168.56.40 | Assessment Workstation |
 | Metasploitable 2 | 192.168.56.60 | Target System |
 
-Network:
+Network Range:
 
+```text
 192.168.56.0/24
+```
+
+---
 
 ## Tools Used
 
@@ -24,54 +32,58 @@ Network:
 - Linux Terminal
 - VMware Workstation
 
-## Assessment Scope
+---
 
-Target:
+## Scope
 
+Target Host:
+
+```text
 192.168.56.60
+```
+
+All testing was performed in a controlled and isolated personal lab environment.
 
 ---
 
-## Phase 1: Host Discovery
+# Phase 1 - Host Discovery
 
-### Objective
+## Objective
 
-Verify that the target system is online and responding on the network.
+Verify that the target system is online and responding to network requests.
 
-### Command
+## Command
 
 ```bash
 nmap -sn 192.168.56.60
 ```
 
-### Results
+## Findings
 
-- Host identified successfully.
+- Host successfully identified.
 - Target was reachable.
-- Response latency approximately 0.001 seconds.
+- Average latency approximately 0.001 seconds.
 - VMware virtual MAC address detected.
 
-### Finding
+## Result
 
-The target system was active and available for further assessment.
+The target system was confirmed active and reachable for further assessment.
 
 ---
 
-## Phase 2: TCP Port Scan
+# Phase 2 - Port Scanning
 
-### Objective
+## Objective
 
-Identify open network services.
+Identify exposed TCP services available on the target.
 
-### Command
+## Command
 
 ```bash
 nmap -sS 192.168.56.60
 ```
 
-### Results
-
-Open ports identified:
+## Findings
 
 | Port | Service |
 |--------|--------|
@@ -81,7 +93,7 @@ Open ports identified:
 | 25 | SMTP |
 | 53 | DNS |
 | 80 | HTTP |
-| 111 | RPC |
+| 111 | RPCBind |
 | 139 | NetBIOS |
 | 445 | SMB |
 | 512 | Exec |
@@ -99,121 +111,82 @@ Open ports identified:
 | 8009 | AJP13 |
 | 8180 | HTTP |
 
-### Finding
+## Result
 
-A large number of services were exposed on the target system, increasing the overall attack surface.
+The target exposed numerous services, resulting in a large attack surface suitable for additional investigation and testing.
 
 ---
 
-## Phase 3: Service Enumeration
+# Phase 3 - Service Enumeration
 
-### Objective
+## Objective
 
-Determine service versions and gather additional information.
+Identify service versions and gather additional information about exposed services.
 
-### Command
+## Command
 
 ```bash
 nmap -sV 192.168.56.60
 ```
 
-### Results
+## Findings
 
-#### FTP
+### FTP
 
-- vsftpd 2.3.4
-- ProFTPD 1.3.1
+```text
+vsFTPd 2.3.4
+ProFTPD 1.3.1
+```
 
-#### SSH
+### SSH
 
-- OpenSSH 4.7p1
+```text
+OpenSSH 4.7p1 Debian
+```
 
-#### HTTP
+### Web Services
 
-- Apache 2.2.8
-- Apache Tomcat
+```text
+Apache HTTPD 2.2.8
+Apache Tomcat/Coyote JSP Engine
+```
 
-#### SMB
+### SMB
 
-- Samba SMBd
-- Workgroup: WORKGROUP
+```text
+Samba 3.0.20-Debian
+```
 
-#### Database Services
+### Database Services
 
-- MySQL 5.0.51a
-- PostgreSQL 8.3
+```text
+MySQL 5.0.51a
+PostgreSQL 8.3
+```
 
-#### Additional Services
+### Additional Services
 
 - Telnet
 - SMTP
 - DNS
 - VNC
 - IRC
-- NFS
 - Java RMI
+- NFS
 
-### Finding
+## Result
 
-Service enumeration revealed multiple legacy services and several outdated software versions commonly used for penetration testing exercises within Metasploitable environments.
-
----
-
-## Security Observations
-
-The following observations were made during reconnaissance:
-
-- Multiple remote administration services were exposed.
-- SMB shares appear available.
-- Telnet service was accessible.
-- Multiple database services were exposed.
-- Web services were running on multiple ports.
-- The system exhibited a large attack surface.
-
-These observations indicate that additional assessment and validation would be required to determine the actual security impact of each exposed service.
+Service enumeration revealed numerous legacy services and version information that would help guide additional assessment activities.
 
 ---
 
-## Skills Demonstrated
+# Phase 4 - SMB Enumeration
 
-- Network Reconnaissance
-- Host Discovery
-- Port Scanning
-- Service Enumeration
-- Risk Identification
-- Linux Command Line
-- Documentation
-- Security Reporting
-- Nmap Usage
+## Objective
 
----
+Enumerate SMB shares and gather operating system information.
 
-## Screenshots
-
-### Host Discovery
-<img width="1398" height="392" alt="Host Discovery" src="https://github.com/user-attachments/assets/6956bd15-0009-469b-b580-c2c751656271" />
-
-
-
-### Port Scan
-
-<img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/f1db2a08-2e97-4720-b073-5899dc11051f" />
-
-
-### Service Enumeration
-
-<img width="2748" height="1330" alt="Service" src="https://github.com/user-attachments/assets/031469bb-78b1-43e8-9467-31db2225bc34" />
-
-
----
-
-## Phase 4: SMB Enumeration
-
-### Objective
-
-Enumerate SMB shares and gather information about the target operating system.
-
-### Commands Used
+## Commands
 
 ```bash
 nmap --script smb-enum-shares 192.168.56.60
@@ -223,53 +196,192 @@ nmap --script smb-enum-shares 192.168.56.60
 nmap --script smb-os-discovery 192.168.56.60
 ```
 
-### SMB Shares Discovered
+## Shares Discovered
 
-| Share | Type | Notes |
-|---------|---------|---------|
-| ADMIN$ | IPC | Administrative service share |
-| IPC$ | IPC | Inter-process communication share |
-| opt | Disk Share | File share discovered |
-| print$ | Disk Share | Printer driver share |
-| tmp | Disk Share | Shared temporary directory |
-
-### Access Information
-
-The IPC$ share reported READ/WRITE anonymous access during enumeration.
-
-### Operating System Information
-
-| Item | Result |
+| Share | Type |
 |---------|---------|
+| ADMIN$ | IPC |
+| IPC$ | IPC |
+| opt | Disk Share |
+| print$ | Printer Drivers |
+| tmp | Disk Share |
+
+## System Information
+
+| Item | Value |
+|---------|---------|
+| Hostname | metasploitable |
 | Operating System | Unix |
 | Samba Version | Samba 3.0.20-Debian |
-| Hostname | metasploitable |
 | Domain | localdomain |
 | FQDN | metasploitable.localdomain |
 
-### Security Observation
+## Result
 
-SMB enumeration provided detailed information about the target system, including hostname, domain information, shared resources, and the Samba software version. Information disclosure through SMB can assist attackers during later phases of an assessment by revealing potentially valuable target details.
+SMB enumeration successfully identified shared resources and revealed useful information about the target operating system and network configuration.
 
-### Evidence
+---
 
-Insert screenshots:
+# Phase 5 - FTP Enumeration
 
-- smb-enum-shares.png
-- <img width="1758" height="1186" alt="Screenshot 2026-12-10 183701" src="https://github.com/user-attachments/assets/9fa83140-b48a-4adb-bd3b-f253e4198644" />
+## Objective
 
-- smb-os-discovery.png
-- <img width="1540" height="526" alt="image" src="https://github.com/user-attachments/assets/826c1c2a-b115-4bb4-b772-7ed03dc9ac2b" />
+Investigate FTP configuration and determine whether anonymous access is enabled.
+
+## Commands
+
+```bash
+nmap --script ftp-anon 192.168.56.60
+```
+
+```bash
+nmap --script ftp-syst 192.168.56.60
+```
+
+## Findings
+
+### Anonymous Login
+
+```text
+Anonymous FTP login allowed (FTP code 230)
+```
+
+### FTP Service Details
+
+```text
+vsFTPd 2.3.4
+```
+
+### Additional Information
+
+```text
+Control connection is plain text
+Data connections will be plain text
+```
+
+## Result
+
+FTP enumeration revealed anonymous access capabilities and disclosed configuration information useful during reconnaissance activities.
+
+---
+
+# Phase 6 - Operating System Detection
+
+## Objective
+
+Attempt to identify the target operating system through active fingerprinting.
+
+## Command
+
+```bash
+sudo nmap -O 192.168.56.60
+```
+
+## Findings
+
+```text
+No exact OS matches for host
+```
+
+Although Nmap could not determine an exact operating system, previously collected evidence suggested a Linux-based system:
+
+- Samba 3.0.20-Debian
+- OpenSSH 4.7p1 Debian
+- Apache 2.2.8 Ubuntu
+- Unix OS identified through SMB enumeration
+
+## Result
+
+Multiple services and banners indicated the target was a Unix/Linux system despite the lack of an exact OS fingerprint match.
+
+---
+
+# Key Security Observations
+
+The assessment identified:
+
+- A large attack surface consisting of numerous exposed services.
+- Multiple remote administration protocols.
+- SMB shares accessible through enumeration.
+- Anonymous FTP login capability.
+- Detailed service version information.
+- Legacy services commonly associated with vulnerable lab environments.
+- Significant information disclosure through service banners.
+
+Additional validation would be necessary to determine the actual risk associated with specific services.
+
+---
+
+# Skills Demonstrated
+
+## Red Team Skills
+
+- Network Reconnaissance
+- Host Discovery
+- Port Scanning
+- Service Enumeration
+- SMB Enumeration
+- FTP Enumeration
+- OS Fingerprinting
+- Security Documentation
+
+## Technical Skills
+
+- Kali Linux
+- Linux Command Line
+- VMware Networking
+- Nmap
+- Report Writing
+- Evidence Collection
+
+---
+
+# Lessons Learned
+
+This project provided practical experience performing reconnaissance against a target host in a controlled environment. The assessment demonstrated how attackers and security professionals gather information about systems before conducting vulnerability validation or exploitation activities.
+
+The project reinforced the importance of documentation, evidence collection, and understanding how exposed services contribute to an organization's attack surface.
+
+---
+
+# Screenshots
+
+## Host Discovery
+
+<img width="1398" height="392" alt="Host Discovery" src="https://github.com/user-attachments/assets/da113a9a-5b1a-4e4b-83a6-3822a7161653" />
+
+
+## Port Scan
+<img width="1954" height="1308" alt="Port Scan" src="https://github.com/user-attachments/assets/d815b20e-5bed-4689-b1d9-2d6c35a518fd" />
+
+
+## SMB Enumeration
+
+<img width="1758" height="1186" alt="Screenshot 2026-12-10 183701" src="https://github.com/user-attachments/assets/db39c6e0-eec1-411e-9e84-f06e077addde" />
+
+
+## SMB OS Discovery
+
+<img width="1540" height="526" alt="Screenshot 2026-12-10 183928" src="https://github.com/user-attachments/assets/138e98ff-2773-43b5-a610-2e2972b7289e" />
+
+
+## FTP Anonymous Access
+
+<img width="800" height="1096" alt="ftp-anon" src="https://github.com/user-attachments/assets/f95ac5ff-5280-45a8-95a6-fcbbd4310dd8" />
+
+
+## FTP Service Details
+
+<img width="760" height="1088" alt="ftp-syst" src="https://github.com/user-attachments/assets/43f7c57b-52fd-4fe2-a189-2939a3816a07" />
+
+
+## OS Detection
+
+<img width="1262" height="1100" alt="Screenshot 2026-12-10 185635" src="https://github.com/user-attachments/assets/2af16c06-e96f-4e95-9ac7-99fc1e8fb2cb" />
 
 
 ---
 
-## Lessons Learned
+# Disclaimer
 
-This assessment demonstrated how reconnaissance provides critical information during the early stages of a penetration test. By identifying active hosts, exposed services, and application versions, an attacker or security consultant can better understand a target's attack surface and prioritize future testing activities.
-
----
-
-## Disclaimer
-
-All testing was performed in a personally owned and isolated VMware lab environment for educational purposes. No unauthorized systems were scanned or assessed.
+This assessment was conducted exclusively within a personally owned VMware lab environment for educational purposes. No unauthorized systems were scanned, tested, or accessed.
